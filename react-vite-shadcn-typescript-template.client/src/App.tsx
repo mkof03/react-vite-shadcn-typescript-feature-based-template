@@ -1,12 +1,9 @@
-import { AppSidebar } from "@/components/app-sidebar"
-import { ChartAreaInteractive } from "@/components/chart-area-interactive"
-import { DataTable } from "@/components/data-table"
-import { SectionCards } from "@/components/section-cards"
-import { SiteHeader } from "@/components/site-header"
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
-import { Toaster } from "@/components/ui/sonner"
-import { TooltipProvider } from "@/components/ui/tooltip"
-import data from "@/app/dashboard/data.json"
+import { AppSidebar } from "@/app/layout/app-sidebar"
+import { SiteHeader } from "@/app/layout/site-header"
+import { DashboardPage } from "@/features/dashboard/pages/dashboard-page"
+import { SidebarInset, SidebarProvider } from "@/shared/components/ui/sidebar"
+import { Toaster } from "@/shared/components/ui/sonner"
+import { TooltipProvider } from "@/shared/components/ui/tooltip"
 
 function App() {
   return (
@@ -15,17 +12,7 @@ function App() {
         <AppSidebar variant="inset" />
         <SidebarInset>
           <SiteHeader />
-          <div className="flex flex-1 flex-col">
-            <div className="@container/main flex flex-1 flex-col gap-2">
-              <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
-                <SectionCards />
-                <div className="px-4 lg:px-6">
-                  <ChartAreaInteractive />
-                </div>
-                <DataTable data={data} />
-              </div>
-            </div>
-          </div>
+          <DashboardPage />
         </SidebarInset>
       </SidebarProvider>
       <Toaster />
